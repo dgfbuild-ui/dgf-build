@@ -1,0 +1,13 @@
+# Never commit secrets, client files or full-size brand masters (this repo is public)
+.env
+.env.*
+*.pem
+*.key
+private/
+notes/
+brand-masters/
+*.psd
+*.ai
+*.fig
+Thumbs.db
+.DS_Store

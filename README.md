@@ -1,6 +1,13 @@
 # DGF Build — portfolio site
 
-Plain HTML, CSS and JavaScript. No build step. Drop this folder on Netlify, Vercel, Cloudflare Pages or any static host.
+Plain HTML, CSS and JavaScript. No build step. Hosted on GitHub Pages at https://www.dgfbuild.ca/.
+
+## License and brand assets
+This repo is public only so the site can be hosted. It is **not open source**: all rights reserved (see `LICENSE`). The DGF Build name, logos and gorilla mascot are proprietary brand assets and may not be reused without permission.
+
+- Only web- and email-sized images are committed here (`images/`, `images/email/`).
+- Full-size master artwork is **not** in this repo. It is kept privately.
+- Never commit secrets, client files, contracts or full-size brand masters to this repo. Everything committed here is public, including its history.
 
 ## Where to change things
 
