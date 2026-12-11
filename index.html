@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<!-- ============ SEO — update the URL in og:url / canonical once the domain is live ============ -->
+<title>DGF Build — Apps, websites and brands for businesses</title>
+<meta name="description" content="DGF Build designs and builds apps, websites and brands for businesses. Two engineers, no middlemen, real products live on the App Store and the web.">
+<meta name="theme-color" content="#0F2A1D">
+<link rel="canonical" href="https://www.dgfbuild.com/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DGF Build — Apps & Websites">
+<meta property="og:description" content="Build wildly. Code with instinct. Apps, websites and brands for businesses.">
+<meta property="og:image" content="images/og-image.png">
+<meta property="og:url" content="https://www.dgfbuild.com/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="images/og-image.png">
+<link rel="icon" href="images/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
+<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+
+<!-- Fonts are self-hosted (fonts/). Preloading the two files avoids a flash of fallback text. -->
+<link rel="preload" as="font" type="font/woff2" href="fonts/archivo-italic.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="fonts/inter.woff2" crossorigin>
+<link rel="preload" as="image" href="images/wordmark.webp">
+<link rel="preload" as="image" href="images/mascot.webp">
+<link rel="stylesheet" href="css/styles.css">
+<script>
+  // Skip the intro for reduced-motion users and on repeat visits in the same session.
+  (function () {
+    try {
+      var reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reduce || sessionStorage.getItem('dgf-intro-seen')) document.documentElement.classList.add('no-intro'); else document.documentElement.classList.add('introing');
+    // Placeholder boxes (case-study slots, draft FAQs) only show when previewing locally or with ?placeholders=1
+      var h = location.hostname;
+      if (location.protocol === 'file:' || h === 'localhost' || h === '127.0.0.1' || /\.local$/.test(h) || /[?&]placeholders=1/.test(location.search)) document.documentElement.classList.add('show-ph');
+    } catch (e) {}
+  })();
+</script>
+</head>
+<body>
+<div class="dgf" id="app">
+
+<!-- ============ QUICK INTRO (about 1.2s, plays once per session, never blocks clicks) ============
+     The DGF BUILD wordmark appears, then glides into the nav logo while the curtain fades. Any scroll, key or tap ends it. -->
+<div class="intro" id="intro" aria-hidden="true">
+  <div class="intro-grid"></div>
+  <img class="intro-word" src="images/wordmark.webp" alt="" width="900" height="147" fetchpriority="high">
+</div>
+
+<div class="cur" id="cursor" aria-hidden="true"><span class="cur-ring"></span><span class="cur-dot"></span></div>
+<div class="pulse" id="pulse" aria-hidden="true"></div>
+<div class="beat-toast" id="beatToast" role="status" hidden>Gorilla mode: on</div>
+
+<!-- ============ NAV ============ -->
+<a class="skip-link" href="#main-content">Skip to content</a>
+<header class="nav">
+  <div class="wrap nav-in">
+    <a class="brand" href="#top" aria-label="DGF Build home">
+      <img class="m" src="images/mascot-nav.webp" alt="" width="44" height="40">
+      <img class="w" src="images/wordmark-nav.webp" alt="DGF Build" width="118" height="19">
+    </a>
+    <nav class="nav-links" aria-label="Main">
+      <a href="#services">What we do</a>
+      <a href="#work">Work</a>
+      <a href="#process">Process</a>
+      <a href="#why">Why us</a>
+    </nav>
+    <a class="btn sm" href="#contact">Start a project</a>
+  </div>
+</header>
+
+<main class="wrap-main" id="top"><span id="main-content" tabindex="-1"></span>
+
+<!-- ============ HERO ============ -->
+<section class="hero" aria-labelledby="hero-title">
+  <div class="hero-bg" aria-hidden="true">
+    <span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>
+    <span class="dots"></span>
+    <div id="particles"></div>
+  </div>
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <p class="kicker">DGF Build · Apps &amp; websites</p>
+      <h1 class="hd" id="hero-title">
+        <span class="ln"><span>Build</span></span>
+        <span class="ln"><span class="hl-lime">wildly.</span></span>
+        <span class="ln"><span class="hl-out">Code with</span></span>
+        <span class="ln"><span class="hl-or">instinct.</span></span>
+      </h1>
+      <p class="hero-sub">We design and build apps, websites, brands and marketing content for founders and growing businesses. Two engineers, no middlemen, real products in the App Store and on the web.</p>
+      <div class="hero-ctas">
+        <a class="btn" href="#contact">Start a project <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn ghost" href="#work">View work</a>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="halo" aria-hidden="true"></div>
+      <div class="head" id="head">
+        <img src="images/mascot.webp" alt="The DGF Build gorilla in a backwards orange cap with orange headphones" width="720" height="650" fetchpriority="high">
+        <!-- Easter egg: click the headphones to play a beat -->
+        <button class="hp l" type="button" aria-label="Play a beat" data-beat></button>
+        <button class="hp r" type="button" aria-label="Play a beat" data-beat></button>
+      </div>
+      <span class="sticker">Apps · Web · Brand</span>
+    </div>
+  </div>
+  <div class="scroll-hint" aria-hidden="true">Scroll<i></i></div>
+</section>
+
+<!-- ============ TECH MARQUEE (edit the words here; each list is repeated twice for a seamless loop) ============ -->
+<div class="marquee" aria-label="Technologies we use: React, Next.js, Supabase, Three.js, Fastify, Postgres, iOS, Android, Netlify, Vercel">
+  <div class="strip a" aria-hidden="true"><div class="track">
+    <span>React</span><span>Next.js</span><span>Supabase</span><span>Three.js</span><span>Fastify</span><span>Postgres</span><span>iOS</span><span>Android</span><span>Netlify</span><span>Vercel</span>
+    <span>React</span><span>Next.js</span><span>Supabase</span><span>Three.js</span><span>Fastify</span><span>Postgres</span><span>iOS</span><span>Android</span><span>Netlify</span><span>Vercel</span>
+  </div></div>
+  <div class="strip b" aria-hidden="true"><div class="track">
+    <span>Apps</span><span>Websites</span><span>Brands</span><span>Launches</span><span>Games</span><span>Menus</span><span>Logos</span><span>Campaigns</span>
+    <span>Apps</span><span>Websites</span><span>Brands</span><span>Launches</span><span>Games</span><span>Menus</span><span>Logos</span><span>Campaigns</span>
+  </div></div>
+</div>
+
+<!-- ============ WHAT WE DO ============ -->
+<section class="sec" id="services" aria-labelledby="svc-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">What we do</p>
+      <h2 class="hd" id="svc-title">Three things.<br><span class="hl-lime">Done properly.</span></h2>
+    </div>
+    <div class="pils">
+      <details class="pil rv" name="pillars" style="--ac: #B6F23A" open>
+        <summary><span class="pil-n">01</span><span class="pil-t"><b class="hd">Web &amp; app development</b><em>Apps and websites that work on day one.</em></span><span class="pil-x" aria-hidden="true"></span></summary>
+        <div class="pil-body">
+          <div><h4>Who it's for</h4><p>Founders and growing businesses that need a booking app, a marketplace, a site that brings in customers or an internal tool.</p></div>
+          <div><h4>What you get</h4><ul><li>iPhone, Android and web apps</li><li>Websites, designed and built</li><li>Logins, databases and the backend</li><li>App Store and Google Play launch</li><li>Launch and hosting set-up</li></ul></div>
+          <div><h4>How we work together</h4><p class="pil-how">You talk to the engineers building it. No account manager in between.</p><a class="btn sm" href="#contact" data-need="Web or app build">Start a build <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </details>
+      <details class="pil rv" name="pillars" style="--ac: #F2762E">
+        <summary><span class="pil-n">02</span><span class="pil-t"><b class="hd">Brand identity &amp; positioning</b><em>A name, a look and a point of view people remember.</em></span><span class="pil-x" aria-hidden="true"></span></summary>
+        <div class="pil-body">
+          <div><h4>Who it's for</h4><p>New businesses finding their name and look, and established ones that look like everyone else in their market.</p></div>
+          <div><h4>What you get</h4><ul><li>Naming and positioning</li><li>Logo and brand mark</li><li>Colours and type</li><li>Menus, print and signage artwork</li></ul></div>
+          <div><h4>How we work together</h4><p class="pil-how">We start with what makes you different, before we open a design tool.</p><a class="btn sm" href="#contact" data-need="Brand identity">Start a brand <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </details>
+      <details class="pil rv" name="pillars" style="--ac: #F4EBD0">
+        <summary><span class="pil-n">03</span><span class="pil-t"><b class="hd">Marketing content</b><em>Content that gets posted, not stuck in a folder.</em></span><span class="pil-x" aria-hidden="true"></span></summary>
+        <div class="pil-body">
+          <div><h4>Who it's for</h4><p>Brands launching or growing that need to show up consistently: restaurants, local services and new products.</p></div>
+          <div><h4>What you get</h4><ul><li>Social posts and captions</li><li>Original photography</li><li>Launch campaigns</li><li>Print and event materials</li><li>Instagram management</li></ul></div>
+          <div><h4>How we work together</h4><p class="pil-how">We shoot, write and post it. You approve it, you don&rsquo;t chase it.</p><a class="btn sm" href="#contact" data-need="Marketing content">Start a campaign <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></div>
+        </div>
+      </details>
+    </div>
+    <p class="pil-all rv">Need the lot? <a href="#contact" data-need="Full package">Ask for the full package <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a></p>
+  </div>
+</section>
+
+<!-- ============ COUNTERS — filled in automatically from js/projects.js ============ -->
+<section class="sec" style="padding-top:0" aria-label="DGF Build in numbers">
+  <div class="wrap">
+    <div class="stats rv" id="stats">
+      <div class="stat"><b data-count="projects">0</b><span>Projects completed</span></div>
+      <div class="stat"><b data-count="apps">0</b><span>Apps and games built</span></div>
+      <!-- Update data-value when more apps go live on the App Store -->
+      <div class="stat"><b data-count="fixed" data-value="2">0</b><span>Apps live on the App Store</span></div>
+      <div class="stat"><b data-count="fixed" data-value="2">0</b><span>Engineers. That's the whole team.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PHONE SHOWCASE ============ -->
+<!-- These are illustrative animated screens. To use real screenshots, replace the contents of a .screen
+     with: <img src="images/projects/faded-screen.webp" alt="FADED app screen" loading="lazy" style="width:100%;height:100%;object-fit:cover"> -->
+<section class="sec show" aria-labelledby="show-title">
+  <div class="wrap show-grid">
+    <div class="phones rv" aria-hidden="true">
+      <div class="phone p1"><div class="screen s-faded"><div class="scr-col">
+        <div class="scr-top"><span class="scr-logo">Faded</span><span class="scr-pill">Near you</span></div>
+        <div class="scr-search">Find a barber near you</div>
+        <div class="scr-banner"><b>0%</b><span>commission for barbers</span></div>
+        <div class="scr-card"><span class="av"></span><span class="lines"><i></i><i></i></span><span class="bk">Book</span></div>
+        <div class="scr-card"><span class="av"></span><span class="lines"><i></i><i></i></span><span class="bk">Book</span></div>
+        <div class="scr-card"><span class="av"></span><span class="lines"><i></i><i></i></span><span class="bk">Book</span></div>
+        <div class="scr-card"><span class="av"></span><span class="lines"><i></i><i></i></span><span class="bk">Book</span></div>
+        <div class="scr-top"><span class="scr-logo">Faded</span><span class="scr-pill">Near you</span></div>
+        <div class="scr-search">Find a barber near you</div>
+        <div class="scr-banner"><b>0%</b><span>commission for barbers</span></div>
+        <div class="scr-card"><span class="av"></span><span class="lines"><i></i><i></i></span><span class="bk">Book</span></div>
+        <div class="scr-card"><span class="av"></span><span class="lines"><i></i><i></i></span><span class="bk">Book</span></div>
+        <div class="scr-card"><span class="av"></span><span class="lines"><i></i><i></i></span><span class="bk">Book</span></div>
+        <div class="scr-card"><span class="av"></span><span class="lines"><i></i><i></i></span><span class="bk">Book</span></div>
+      </div></div></div>
+      <div class="phone p2"><div class="screen s-book"><div class="scr-col" style="animation-duration:17s">
+        <div class="scr-top"><span class="scr-logo">Book Xchange</span><span class="scr-pill">Free</span></div>
+        <div class="tabs"><span>Borrow</span><span>Lend</span></div>
+        <div class="covers"><span class="cover"></span><span class="cover"></span><span class="cover"></span><span class="cover"></span><span class="cover"></span><span class="cover"></span></div>
+        <div class="borrow">Nearby shelf<em>Borrow</em></div>
+        <div class="covers"><span class="cover"></span><span class="cover"></span><span class="cover"></span></div>
+        <div class="scr-top"><span class="scr-logo">Book Xchange</span><span class="scr-pill">Free</span></div>
+        <div class="tabs"><span>Borrow</span><span>Lend</span></div>
+        <div class="covers"><span class="cover"></span><span class="cover"></span><span class="cover"></span><span class="cover"></span><span class="cover"></span><span class="cover"></span></div>
+        <div class="borrow">Nearby shelf<em>Borrow</em></div>
+        <div class="covers"><span class="cover"></span><span class="cover"></span><span class="cover"></span></div>
+      </div></div></div>
+    </div>
+    <div class="show-copy rv d1">
+      <p class="kicker">Shipped, not mocked up</p>
+      <h2 class="hd" id="show-title">Apps people <span class="hl-lime">download.</span></h2>
+      <p>Two of our apps are live on the App Store right now. Go ahead, install them.</p>
+      <div class="app-list">
+        <div class="app-item"><span class="app-dot" aria-hidden="true"></span><div><b>FADED</b><p>Book nearby barbers. Barbers keep their earnings, zero commission.</p>
+          <div class="links">
+            <a class="lk" href="https://apps.apple.com/ca/app/faded-find-your-barber/id6782978371" target="_blank" rel="noopener">App Store</a>
+            <a class="lk" href="https://play.google.com/store/apps/details?id=com.letsgetfaded.app" target="_blank" rel="noopener">Google Play</a>
+          </div></div></div>
+        <div class="app-item"><span class="app-dot" aria-hidden="true"></span><div><b>Book Xchange</b><p>Free neighbourhood book sharing. Borrow and lend with people nearby.</p>
+          <div class="links"><a class="lk" href="https://apps.apple.com/us/app/book-xchange-lend-borrow/id6809224168" target="_blank" rel="noopener">App Store</a></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ PROJECTS — cards are built from js/projects.js ============ -->
+<section class="sec" id="work" aria-labelledby="work-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">Projects we've completed</p>
+      <h2 class="hd" id="work-title">The <span class="hl-or">receipts.</span></h2>
+      <p>Apps, games, websites and launches, all designed and built by DGF Build. Tap any card for the story.</p>
+    </div>
+    <div class="feat-head rv"><h3 class="hd">Featured work</h3><p>Three projects, up close. Mark any project <code>featured: true</code> in js/projects.js to show it here.</p></div>
+    <div class="feat" id="feat"></div>
+    <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+    <div class="grid" id="grid" aria-live="polite"></div>
+    <noscript><p>Turn on JavaScript to browse our projects.</p></noscript>
+  </div>
+</section>
+
+<!-- ============ CASE STUDY VIEW (filled by js/main.js) ============ -->
+<div class="case" id="case" hidden>
+  <div class="case-panel" role="dialog" aria-modal="true" aria-labelledby="case-title" tabindex="-1" id="casePanel"></div>
+</div>
+
+<!-- ============ HOW WE WORK ============ -->
+<section class="sec" id="process" aria-labelledby="proc-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">How we work</p>
+      <h2 class="hd" id="proc-title">Four steps. <span class="hl-lime">Zero fog.</span></h2>
+    </div>
+    <div class="steps" id="steps">
+      <div class="rail" aria-hidden="true"><i></i></div>
+      <div class="step"><span class="step-n">01 &middot; Discovery</span><h3 class="hd">Talk</h3><p>A straight conversation about your business, your customers and what success looks like.</p><p class="step-out"><b>You&rsquo;ll have</b>A clear scope, a plan and a timeline.</p></div>
+      <div class="step"><span class="step-n">02 &middot; Design</span><h3 class="hd">Design</h3><p>We sketch the screens and the look, then refine with you until it feels right.</p><p class="step-out"><b>You&rsquo;ll have</b>Screens or concepts you can react to.</p></div>
+      <div class="step"><span class="step-n">03 &middot; Build</span><h3 class="hd">Build</h3><p>We write the code, share progress as we go and test on real phones and browsers.</p><p class="step-out"><b>You&rsquo;ll have</b>A working version you can click through before launch.</p></div>
+      <div class="step"><span class="step-n">04 &middot; Launch &amp; growth</span><h3 class="hd">Launch</h3><p>We ship to the stores or the web, hand over the keys and stay on call.</p><p class="step-out"><b>You&rsquo;ll have</b>A live product, a handover and someone to call.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ WHY DGF BUILD ============ -->
+<section class="sec" id="why" aria-labelledby="why-title">
+  <div class="wrap">
+    <p class="kicker rv">Why DGF Build</p>
+    <h2 class="hd why-big" id="why-title">You talk to the people writing your code. No account managers. No hand-offs. No mystery.</h2>
+    <div class="why-grid">
+      <div class="why-card rv"><span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="8" cy="8" r="3.5"/><circle cx="17" cy="9" r="3"/><path d="M2 20c.8-3.5 3.2-5.5 6-5.5s5.2 2 6 5.5M14 15.2c.9-.5 1.9-.7 3-.7 2.5 0 4.4 1.7 5 4.5"/></svg></span><h3 class="hd">Two engineers</h3><p>Small on purpose. The people who plan your project are the people who build it.</p></div>
+      <div class="why-card rv d1"><span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></svg></span><h3 class="hd">Fast delivery</h3><p>No layers of approval. Decisions take minutes, not meetings.</p></div>
+      <div class="why-card rv d2"><span class="why-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 01-11.6 7.1L4 20l1-4.6A8 8 0 1121 12z"/></svg></span><h3 class="hd">Direct line</h3><p>Text us, call us, see progress. Plain words, honest timelines, no jargon.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ FAQ — edit answers here. Items marked ph-item are DRAFTS: hidden on the live site until you remove the "ph-item" class and write the real answer ============ -->
+<section class="sec" id="faq" aria-labelledby="faq-title">
+  <div class="wrap">
+    <div class="sec-head rv">
+      <p class="kicker">FAQ</p>
+      <h2 class="hd" id="faq-title">Fair questions. <span class="hl-lime">Straight answers.</span></h2>
+    </div>
+    <div class="faq-list">
+      <details class="faq-i"><summary><span class="faq-t">General</span><span class="faq-q">How much does it cost?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>It depends on what you need, so we won&rsquo;t quote a number we can&rsquo;t stand behind. Tell us your budget range in the form and we&rsquo;ll be straight about what&rsquo;s realistic and what isn&rsquo;t.</p></div></details>
+      <details class="faq-i"><summary><span class="faq-t">General</span><span class="faq-q">How long will it take?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>It depends on the size of the job. After our first conversation you get a timeline for your project, and you see progress as we go, not just at the end.</p></div></details>
+      <details class="faq-i"><summary><span class="faq-t">General</span><span class="faq-q">Who will I actually talk to?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>The two engineers doing the work. No account managers, no hand-offs.</p></div></details>
+      <details class="faq-i"><summary><span class="faq-t">Apps</span><span class="faq-q">Do you build for iPhone and Android?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes. iPhone and Android apps, plus web apps that run in any browser. FADED is live on the App Store and Google Play, and Book Xchange is on the App Store.</p></div></details>
+      <details class="faq-i"><summary><span class="faq-t">Apps</span><span class="faq-q">Do you handle the App Store launch?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes. We set up the listing and submit the app, and we&rsquo;ll tell you up front what you need to provide, like your store account.</p></div></details>
+      <details class="faq-i"><summary><span class="faq-t">Websites</span><span class="faq-q">Can you fix or redesign a site I already have?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes. Send us the link and tell us what isn&rsquo;t working. We&rsquo;ll say honestly whether a tune-up or a rebuild makes more sense.</p></div></details>
+      <details class="faq-i"><summary><span class="faq-t">Websites</span><span class="faq-q">Will my site work well on phones and load fast?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>That&rsquo;s the standard we build to: phone first, light pages, quick loading. This site is the example, so try it on your phone.</p></div></details>
+      <details class="faq-i"><summary><span class="faq-t">Content</span><span class="faq-q">What kind of content do you make?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>Social posts and captions, original photography, launch campaigns, and print and event materials. Examples are in our work above: the FADED launch and Tanjore.</p></div></details>
+      <details class="faq-i"><summary><span class="faq-t">Content</span><span class="faq-q">Can you run our Instagram for us?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><p>Yes. We&rsquo;ve managed Instagram for a restaurant. Tell us how often you want to post and what your brand sounds like.</p></div></details>
+      <details class="faq-i ph-item"><summary><span class="faq-t">General</span><span class="faq-q">Who owns the code, designs and accounts?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><div class="ph">Add your policy here: who owns the code, the designs and the store and hosting accounts after launch.</div></div></details>
+      <details class="faq-i ph-item"><summary><span class="faq-t">General</span><span class="faq-q">How does payment work?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><div class="ph">Add your terms here: deposit, milestones and final payment.</div></div></details>
+      <details class="faq-i ph-item"><summary><span class="faq-t">General</span><span class="faq-q">What happens after launch?</span><span class="faq-x" aria-hidden="true"></span></summary><div class="faq-a"><div class="ph">Add what support you offer after launch: how long, what&rsquo;s included and what it costs.</div></div></details>
+    </div>
+  </div>
+</section>
+
+<!-- ============ CONTACT ============ -->
+<section class="sec contact" id="contact" aria-labelledby="contact-title">
+  <img class="contact-mascot" src="images/mascot.webp" alt="" aria-hidden="true" width="340" height="307" loading="lazy" decoding="async">
+  <div class="wrap" style="position:relative">
+    <p class="kicker">Start a project</p>
+    <h2 class="hd contact-big" id="contact-title">Got an idea?<br><span class="o">Let's build it.</span></h2>
+    <div class="contact-grid">
+      <!--
+        FORM SETUP: paste your form endpoint into data-endpoint (e.g. a Formspree, Basin or Netlify Forms URL).
+        Leave it empty and the form will just show the thank-you message (nothing is sent).
+      -->
+      <form class="form" id="form" data-endpoint="" aria-label="Project brief" novalidate>
+        <input type="hidden" name="_subject" value="New DGF Build project brief">
+        <div class="hp-field" aria-hidden="true"><label>Leave this empty<input type="text" name="company_site" tabindex="-1" autocomplete="off"></label></div>
+
+        <fieldset class="fset" id="g-need" aria-describedby="e-need">
+          <legend>1. What do you need?</legend>
+          <div class="opts">
+            <label class="opt"><input type="radio" name="need" value="Web or app build" required><span><b>Web or app build</b><small>A site or an app, built from scratch</small></span></label>
+            <label class="opt"><input type="radio" name="need" value="Brand identity"><span><b>Brand identity</b><small>Name, logo, look and positioning</small></span></label>
+            <label class="opt"><input type="radio" name="need" value="Marketing content"><span><b>Marketing content</b><small>Content for your launch and socials</small></span></label>
+            <label class="opt"><input type="radio" name="need" value="Full package"><span><b>Full package</b><small>Brand, build and content together</small></span></label>
+            <label class="opt wide"><input type="radio" name="need" value="Not sure yet"><span><b>Not sure yet</b><small>Tell us the idea and we'll point you right</small></span></label>
+          </div>
+          <p class="fld-err" id="e-need" hidden>Pick what you're after, or choose "Not sure yet".</p>
+        </fieldset>
+
+        <div class="field">
+          <label for="f-msg">2. What are we building?</label>
+          <textarea id="f-msg" name="scope" required minlength="20" aria-describedby="h-msg e-msg" placeholder="What's the idea, who is it for, and what should it do?"></textarea>
+          <p class="fld-help" id="h-msg">A few sentences is plenty. Links are welcome.</p>
+          <p class="fld-err" id="e-msg" hidden>Tell us a little about the project (at least a sentence).</p>
+        </div>
+
+        <fieldset class="fset" id="g-time" aria-describedby="e-time">
+          <legend>3. When do you want it live?</legend>
+          <div class="opts chips">
+            <label class="opt"><input type="radio" name="timeline" value="As soon as possible" required><span><b>ASAP</b></span></label>
+            <label class="opt"><input type="radio" name="timeline" value="1 to 3 months"><span><b>1 to 3 months</b></span></label>
+            <label class="opt"><input type="radio" name="timeline" value="3 to 6 months"><span><b>3 to 6 months</b></span></label>
+            <label class="opt"><input type="radio" name="timeline" value="Flexible"><span><b>Flexible</b></span></label>
+          </div>
+          <p class="fld-err" id="e-time" hidden>Choose a rough timeline. "Flexible" is a fine answer.</p>
+        </fieldset>
+
+        <div class="form-row">
+          <div class="field"><label for="f-name">4. Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name" placeholder="First and last name"><p class="fld-err" id="e-name" hidden>Add your name so we know who to reply to.</p></div>
+          <div class="field"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email" placeholder="you@business.com"><p class="fld-err" id="e-email" hidden>Add a valid email, like you@business.com.</p></div>
+        </div>
+
+        <p class="form-err" id="formErr" role="alert" hidden></p>
+        <button class="btn" type="submit" id="send"><span class="lbl">Send my brief</span> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+        <p class="fld-help center">We reply within one business day. No spam, no pitch decks.</p>
+      </form>
+      <div class="form" id="sent" role="status" hidden><div class="sent"><h3 class="hd" tabindex="-1">Got it.</h3><p>Thanks, your brief is in. We'll reply within one business day with next steps.</p><button class="btn ghost sm" type="button" id="again">Send another</button></div></div>
+
+      <div class="direct">
+        <!-- ============ CONTACT DETAILS — TEMPORARY, replace before launch ============
+             Email:   hello@dgfbuild.com   (also in the footer)
+             Phone:   (555) 010-0000 / tel:+15550100000   (also in the footer)
+             Booking: replace href="#contact" on "Book a call" with your Calendly / Cal.com link
+             Instagram: replace https://www.instagram.com/ with your profile URL (also in the footer) -->
+        <a class="big" href="mailto:hello@dgfbuild.com"><span><small>Email</small>hello@dgfbuild.com</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a class="big" href="tel:+15550100000"><span><small>Phone</small>(555) 010-0000</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17L17 7M8 7h9v9"/></svg></a>
+        <a class="big book" href="#contact"><span><small>15 minutes, no pressure</small>Book a call</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></a>
+        <div class="socials">
+          <a href="https://www.instagram.com/" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8" fill="currentColor"/></svg>Instagram</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer class="foot">
+  <div class="wrap foot-in">
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <img src="images/logo-light.webp" alt="DGF Build, apps and websites" width="170" height="155" loading="lazy">
+      <small>Build wildly. Code with instinct.</small>
+    </div>
+    <div style="display:flex;flex-direction:column;gap:14px">
+      <nav class="foot-links" aria-label="Footer">
+        <a href="#services">What we do</a><a href="#work">Work</a><a href="#process">Process</a><a href="#contact">Contact</a>
+        <a href="mailto:hello@dgfbuild.com">hello@dgfbuild.com</a><a href="tel:+15550100000">(555) 010-0000</a><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a>
+      </nav>
+      <small>© <span id="year">2026</span> DGF Build. Apps &amp; websites.</small>
+      <button class="calm-btn" type="button" id="calm" aria-pressed="false">Pause background animation</button>
+    </div>
+  </div>
+</footer>
+
+<a class="btn orange sticky" href="#contact"><span class="pulse-dot" aria-hidden="true"></span>Start a project</a>
+</div>
+
+<script src="js/projects.js" defer></script>
+<script src="js/main.js" defer></script>
+</body>
+</html>
