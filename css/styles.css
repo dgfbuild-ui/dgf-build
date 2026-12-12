@@ -344,7 +344,8 @@ a{color:#B6F23A}a:hover{color:#F4EBD0}
 .contact-mascot{position:absolute;right:-60px;bottom:-40px;width:340px;opacity:.12;transform:rotate(-12deg);pointer-events:none}
 
 /* Footer */
-.foot{padding:56px 0 120px;border-top:1px solid rgba(244,235,208,.1)}
+.foot{padding:56px 0 72px;border-top:1px solid rgba(244,235,208,.1)}
+@media (min-width:1000px){.foot{padding-bottom:56px}}
 .foot-in{display:flex;flex-direction:column;gap:28px}
 .foot img{width:170px}
 .foot-links{display:flex;flex-wrap:wrap;gap:10px 24px}

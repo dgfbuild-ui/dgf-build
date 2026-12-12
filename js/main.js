@@ -461,7 +461,12 @@
   /* ---------- Hide the floating button while the form is on screen ---------- */
   var stick = doc.querySelector('.sticky'), cs = $('contact');
   if (stick && cs && 'IntersectionObserver' in window) {
-    new IntersectionObserver(function (en) { stick.classList.toggle('away', en[0].isIntersecting); }, { threshold: 0.15 }).observe(cs);
+    var seen = { c: false, f: false }, foot = doc.querySelector('.foot');
+    var sio = new IntersectionObserver(function (en) {
+      en.forEach(function (e) { seen[e.target === cs ? 'c' : 'f'] = e.isIntersecting; });
+      stick.classList.toggle('away', seen.c || seen.f); /* hide while the form or the footer is on screen */
+    }, { threshold: 0.15 });
+    sio.observe(cs); if (foot) sio.observe(foot);
   }
 
   /* ---------- Pause background animation (WCAG 2.2.2) ---------- */
