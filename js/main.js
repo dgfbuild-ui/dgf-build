@@ -417,7 +417,7 @@
     fetch(endpoint, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } })
       .then(function (r) { if (!r.ok) throw new Error(); done(); })
       .catch(function () {
-        err.innerHTML = 'That didn’t send. Your answers are still here, so try again, or email <a href="mailto:dgfbuild@gmail.com">dgfbuild@gmail.com</a>.';
+        err.innerHTML = 'That didn’t send. Your answers are still here, so try again, or email <a href="mailto:inquiry@dgfbuild.ca">inquiry@dgfbuild.ca</a>.';
         err.hidden = false;
       })
       .then(function () { sendBtn.disabled = false; lbl.textContent = 'Send my brief'; });

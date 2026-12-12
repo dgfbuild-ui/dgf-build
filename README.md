@@ -34,7 +34,7 @@ This repo is public only so the site can be hosted. It is **not open source**: a
 - Choices (web/app, brand, content, full package, not sure) and timeline are radio cards in `index.html` (`#form`). Service buttons preselect a card via `data-need`.
 - To receive submissions, paste a Formspree / Basin / Netlify Forms URL into `data-endpoint` on `<form id="form">`. Empty = shows the thank-you only and sends nothing.
 - Validation lives in `js/main.js` (RULES and GROUPS). The hidden `company_site` field is a spam trap; leave it empty.
-- Replace the fallback email `dgfbuild@gmail.com` in the failure message (in `js/main.js`) once your real address is set.
+- Replace the fallback email `inquiry@dgfbuild.ca` in the failure message (in `js/main.js`) once your real address is set.
 
 
 ## Accessibility and motion notes
