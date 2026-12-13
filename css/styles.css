@@ -379,7 +379,7 @@ a{color:#B6F23A}a:hover{color:#F4EBD0}
 @media (min-width:1000px){
 .nav-links{display:flex}
 .hero-grid{grid-template-columns:minmax(0,1.25fr) minmax(0,.9fr)}
-.hero h1{font-size:clamp(72px,8.4vw,128px)}
+.hero h1{font-size:clamp(72px,6.9vw,100px)}
 .svc{grid-template-columns:repeat(3,minmax(0,1fr))}
 .svc-card h3{font-size:clamp(32px,3.4vw,52px)}
 .scroll-hint{display:flex}
