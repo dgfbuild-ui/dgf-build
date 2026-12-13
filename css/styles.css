@@ -644,3 +644,32 @@ section[id]{scroll-margin-top:80px}
 .legal-foot{padding:36px 0 56px;border-top:1px solid rgba(240,234,210,.1)}
 .legal-foot small{color:rgba(240,234,210,.72);font-size:13px}
 .fld-help a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+
+/* Service and case-study pages */
+.crumbs{display:flex;flex-wrap:wrap;gap:6px 8px;align-items:center;font-size:14px;margin:0 0 22px;color:rgba(240,234,210,.72)}
+.crumbs a{color:inherit;text-underline-offset:3px}
+.crumbs a:hover{color:var(--lime)}
+.crumbs i{font-style:normal;opacity:.5}
+.legal .qa{font-family:Archivo,Inter,sans-serif;font-style:italic;font-weight:800;font-size:19px;line-height:1.25;margin:22px 0 6px;color:var(--cr)}
+.legal .steps-l{margin:0 0 16px;padding-left:22px}
+.legal .steps-l li{margin:0 0 10px}
+.legal .rel{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:10px}
+.legal .rel li{padding:14px 16px;border-radius:16px;border:1.5px solid rgba(240,234,210,.14);background:rgba(240,234,210,.04);display:flex;flex-direction:column;gap:2px}
+.legal .rel a{font-weight:700;font-size:18px;color:var(--lime)}
+.legal .rel span{font-size:15px;color:rgba(240,234,210,.78)}
+.legal .stat-row{margin:6px 0 18px}
+.legal .stat-row .feat-stat{display:inline-flex;max-width:100%}
+.legal .link-row{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 8px}
+.legal .pg-shots{display:grid;gap:16px;margin:8px 0 12px}
+.legal .pg-shots img{width:100%;height:auto;border-radius:14px;border:1.5px solid rgba(240,234,210,.16);background:var(--ink)}
+.legal .ai-chat{margin:10px 0 8px;max-width:560px}
+.cta-band{margin:54px 0 0;padding:30px 26px;border-radius:26px;background:var(--lime);color:var(--ink)}
+.cta-band h2{margin:0 0 8px!important;color:var(--ink)!important}
+.cta-band p{color:var(--ink)!important;margin:0 0 18px!important}
+.cta-band .btn{--bg:var(--ink);--fg:var(--cr)}
+.pil-more{display:inline-flex;align-items:center;min-height:44px;margin-left:14px;color:var(--cr);font-weight:700;font-size:15px;text-underline-offset:3px}
+.pil-more:hover{color:var(--lime)}
+.ai-cta .pil-more{margin-left:0}
+.work-links{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;margin:26px 0 0;font-size:15px;color:rgba(240,234,210,.78)}
+.work-links a{color:var(--cr);font-weight:700;text-underline-offset:3px;display:inline-flex;align-items:center;min-height:44px}
+.work-links a:hover{color:var(--lime)}

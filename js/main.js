@@ -166,7 +166,7 @@
       '<button class="case-x" type="button" aria-label="Close case study" data-close><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>' +
       '<div class="mock case-hero tone-' + esc(p.tone) + '">' + frame(p) + '</div>' +
       '<div class="case-body"><div><p class="kicker">' + esc(catLabel(p)) + '</p><h2 class="hd" id="case-title">' + esc(p.name) + '</h2><p class="case-sum">' + esc(p.summary) + '</p>' + shotsBlock(p) + caseBlocks(p) + '</div>' +
-      '<div class="case-side"><div><h4>What we did</h4><ul>' + (p.points || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' + stack + links +
+      '<div class="case-side"><div><h4>What we did</h4><ul>' + (p.points || []).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul></div>' + stack + links + (p.page ? '<div><h4>Full page</h4><div class="links"><a class="lk" href="' + esc(p.page) + '">Read the full case study ' + ARROW + '</a></div></div>' : '') +
       '<a class="btn orange sm" href="#contact" data-close>Build something like this</a></div></div>';
     caseEl.hidden = false;
     doc.body.style.overflow = 'hidden';
@@ -376,6 +376,9 @@
     return ok;
   }
   function mark(name) { GROUPS.forEach(function (g) { if (g.n === name) checkGroup(g, true); }); }
+  // Other pages on the site link here with ?need=... to preselect the need card
+  var qn = /[?&]need=([^&#]+)/.exec(w.location.search);
+  if (qn) pick('need', decodeURIComponent(qn[1].replace(/\+/g, ' ')));
   RULES.forEach(function (r) {
     var f = $(r.id);
     f.addEventListener('blur', function () { if (f.value) checkField(r, true); });
