@@ -85,21 +85,6 @@
     if (p.result) return '<div class="feat-stat"><span>' + esc(p.result) + '</span></div>';
     return '';
   }
-  function renderFeatured() {
-    var list = PROJECTS.filter(function (p) { return p.featured; }).slice(0, 3);
-    var host = $('feat');
-    if (!list.length) { host.parentNode.removeChild(host.previousElementSibling); host.remove(); return; }
-    host.innerHTML = list.map(function (p) {
-      var visit = p.links && p.links[0];
-      return '<article class="card feat-card" data-card>' +
-        '<div class="mock tone-' + esc(p.tone) + '">' + frame(p) + '</div>' +
-        '<div class="card-body"><span class="card-tag">' + esc(catLabel(p)) + '</span><h3 class="hd">' + esc(p.name) + '</h3><p>' + esc(p.line) + '</p>' + statBlock(p) +
-        '<div class="card-act"><span class="card-cta">Case study ' + ARROW + '</span>' +
-        (visit ? '<a class="lk" href="' + esc(visit.url) + '" target="_blank" rel="noopener">Visit ' + OUT + '</a>' : '') +
-        '</div></div><button class="card-open" type="button" data-open="' + esc(p.id) + '" aria-label="Open the ' + esc(p.name) + ' case study"></button></article>';
-    }).join('');
-  }
-
   function renderFilters() {
     $('filters').innerHTML = FILTERS.map(function (f) {
       var on = f[0] === current;
@@ -113,7 +98,7 @@
       var visit = p.links && p.links[0];
       return '<article class="card" data-card style="animation-delay:' + (i * 0.05).toFixed(2) + 's">' +
         '<div class="mock tone-' + esc(p.tone) + '">' + frame(p) + '</div>' +
-        '<div class="card-body"><span class="card-tag">' + esc(catLabel(p)) + '</span><h3 class="hd">' + esc(p.name) + '</h3><p>' + esc(p.line) + '</p>' +
+        '<div class="card-body"><span class="card-tag">' + esc(catLabel(p)) + '</span><h3 class="hd">' + esc(p.name) + '</h3><p>' + esc(p.line) + '</p>' + statBlock(p) +
         '<div class="card-act"><span class="card-cta">Case study ' + ARROW + '</span>' +
         (visit ? '<a class="lk" href="' + esc(visit.url) + '" target="_blank" rel="noopener">Visit ' + OUT + '</a>' : '') +
         '</div></div>' +
@@ -130,9 +115,9 @@
   });
 
   // 3D tilt (desktop only)
-  var grid = $('grid'), featEl = $('feat');
+  var grid = $('grid');
   if (fine && !reduced) {
-    [grid, featEl].forEach(function (box) {
+    [grid].forEach(function (box) {
       if (!box) return;
       box.addEventListener('mousemove', function (e) {
         var el = e.target.closest('.card'); if (!el) return;
@@ -194,7 +179,7 @@
     doc.body.style.overflow = '';
     if (lastFocus && lastFocus.focus) lastFocus.focus();
   }
-  [grid, featEl].forEach(function (box) {
+  [grid].forEach(function (box) {
     if (!box) return;
     box.addEventListener('click', function (e) {
       var b = e.target.closest('[data-open]');
@@ -215,7 +200,7 @@
     }
   });
 
-  renderFilters(); renderGrid(); renderFeatured();
+  renderFilters(); renderGrid();
 
   /* ---------- Scroll: reveals, parallax, progress line, text mask ---------- */
   var steps = $('steps'), why = $('why-title'), stepNodes = steps ? steps.querySelectorAll('.step') : [];
@@ -295,13 +280,16 @@
       if (Math.abs(tx - cx) > 0.3 || Math.abs(ty - cy) > 0.3) mraf = requestAnimationFrame(loop);
     };
     w.addEventListener('mousemove', function (e) { tx = e.clientX; ty = e.clientY; if (!mraf) mraf = requestAnimationFrame(loop); }, { passive: true });
+    var LIME = '.contact,.btn:not(.ghost),.tone-lime,.chip.on,.why-card:nth-child(2),.strip.a,.ai-tag,.svc-ico,.beat-toast,.lk:hover,.case-x:hover';
     doc.addEventListener('mouseover', function (e) {
       if (!e.target.closest) return;
       var card = e.target.closest('[data-card]');
       var hot = e.target.closest('a,button,select,label,input,textarea,summary');
       cur.classList.toggle('grow', !!hot && !card);
       cur.classList.toggle('card', !!card);
-      cur.classList.toggle('on-lime', !!e.target.closest('.contact'));
+      var lime = !!e.target.closest(LIME);
+      if (card && !lime) { var mk = card.querySelector('.mock.tone-lime'); if (mk) { var mr = mk.getBoundingClientRect(); lime = e.clientY >= mr.top && e.clientY <= mr.bottom && e.clientX >= mr.left && e.clientX <= mr.right; } }
+      cur.classList.toggle('on-lime', lime);
     }, { passive: true });
     doc.addEventListener('mouseleave', function () { cur.style.opacity = '0'; });
     doc.addEventListener('mouseenter', function () { cur.style.opacity = '1'; });
